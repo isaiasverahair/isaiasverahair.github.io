@@ -17,7 +17,7 @@
     --color-dark-light: #3D3D3D;
     --color-white: #FFFFFF;
     --color-light-gray: #F5F5F5;
-    --color-gray: #8C8C8C;
+    --color-gray: #5E5E5E;
     
     /* Tipografia */
     --font-display: 'Playfair Display', serif;
@@ -111,7 +111,7 @@ a {
 .btn-primary {
     display: inline-block;
     padding: 14px 32px;
-    background: linear-gradient(135deg, var(--color-nude) 0%, var(--color-rose-gold) 100%);
+    background: linear-gradient(135deg, #9C6F08 0%, #7A5400 100%);
     color: var(--color-white);
     font-weight: 600;
     font-size: 0.95rem;
