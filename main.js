@@ -3,25 +3,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('navLinks');
 
-    if (hamburger) {
+    if (hamburger && navLinks) {
+        const setMenuOpen = (isOpen) => {
+            hamburger.classList.toggle('active', isOpen);
+            navLinks.classList.toggle('active', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+            hamburger.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        };
+
         hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
+            const isOpen = !hamburger.classList.contains('active');
+            setMenuOpen(isOpen);
         });
 
         // Fechar menu ao clicar em um link
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
         });
 
         // Fechar menu ao clicar fora
         document.addEventListener('click', (e) => {
             if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
+                setMenuOpen(false);
+            }
+        });
+
+        // Fechar menu com tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && hamburger.classList.contains('active')) {
+                setMenuOpen(false);
+                hamburger.focus();
             }
         });
     }
@@ -51,19 +62,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 /* ==================== EFEITO DE NAVBAR AO SCROLL ==================== */
 const header = document.querySelector('.header');
-let lastScrollTop = 0;
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-
-    if (currentScroll > 100) {
-        header.style.boxShadow = 'var(--shadow-medium)';
-    } else {
-        header.style.boxShadow = 'var(--shadow-soft)';
-    }
-
-    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-});
+if (header) {
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 100) {
+            header.style.boxShadow = 'var(--shadow-medium)';
+        } else {
+            header.style.boxShadow = 'var(--shadow-soft)';
+        }
+    }, { passive: true });
+}
 
 /* ==================== ANIMAÇÃO DE ENTRADA (INTERSECTION OBSERVER) ==================== */
 const observerOptions = {
@@ -92,12 +100,6 @@ document.querySelectorAll('.testimonial-card').forEach(card => {
     observer.observe(card);
 });
 
-// Animar itens da galeria
-document.querySelectorAll('.gallery-item').forEach(item => {
-    item.style.opacity = '0';
-    observer.observe(item);
-});
-
 /* ==================== RIPPLE EFFECT NOS BOTÕES ==================== */
 document.querySelectorAll('.btn-primary').forEach(button => {
     button.addEventListener('click', function(e) {
@@ -121,17 +123,6 @@ document.querySelectorAll('.btn-primary').forEach(button => {
         this.appendChild(ripple);
 
         setTimeout(() => ripple.remove(), 600);
-    });
-});
-
-/* ==================== VALIDAÇÃO E ENVIO DE FORMULÁRIO ==================== */
-document.addEventListener('DOMContentLoaded', () => {
-    // Sincronizar comportamento de links internos para WhatsApp
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
-        link.addEventListener('click', function(e) {
-            // Permitir comportamento padrão para abrir WhatsApp
-            // não é necessário preventDefault
-        });
     });
 });
 
@@ -160,13 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateIndicator, { passive: true });
     updateIndicator();
 })();
-
-/* ==================== PRELOADER / FADE-IN DA PÁGINA ==================== */
-window.addEventListener('load', () => {
-    requestAnimationFrame(() => {
-        document.body.style.opacity = '1';
-    });
-});
 
 /* ==================== ADICIONAR ESTILOS DINÂMICOS PARA RIPPLE ==================== */
 const style = document.createElement('style');

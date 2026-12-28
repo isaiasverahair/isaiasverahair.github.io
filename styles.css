@@ -12,6 +12,7 @@
     --color-nude: #D4A574;
     --color-nude-light: #E8D5C4;
     --color-rose-gold: #B8860B;
+    --color-gold-text: #8C6200;
     --color-dark: #2C2C2C;
     --color-dark-light: #3D3D3D;
     --color-white: #FFFFFF;
@@ -47,8 +48,26 @@ body {
     color: var(--color-dark);
     background-color: var(--color-white);
     overflow-x: hidden;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-rose-gold);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* ==================== CONTAINER ==================== */
@@ -162,16 +181,6 @@ a {
 .logo {
     display: flex;
     align-items: center;
-}
-
-.logo-text {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 900;
-    background: linear-gradient(135deg, var(--color-nude) 0%, var(--color-rose-gold) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
 .logo-image {
@@ -487,10 +496,7 @@ a {
 }
 
 .service-price span {
-    background: linear-gradient(135deg, var(--color-nude) 0%, var(--color-rose-gold) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--color-gold-text);
     font-size: 1.5rem;
     font-weight: 900;
 }
@@ -499,69 +505,6 @@ a {
     font-size: 0.95rem;
     color: var(--color-gray);
     line-height: 1.6;
-}
-
-/* ==================== SEÇÃO PORTFÓLIO ==================== */
-.portfolio {
-    padding: 80px 20px;
-    background: var(--color-white);
-}
-
-.gallery-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-}
-
-.gallery-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 15px;
-    box-shadow: var(--shadow-soft);
-    aspect-ratio: 1;
-    cursor: pointer;
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
-}
-
-.gallery-item:hover img {
-    transform: scale(1.1);
-}
-
-.gallery-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(44, 44, 44, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: var(--transition);
-}
-
-.gallery-item:hover .gallery-overlay {
-    opacity: 1;
-}
-
-.gallery-overlay span {
-    color: var(--color-white);
-    font-size: 1.2rem;
-    font-weight: 600;
-    text-align: center;
-    background: linear-gradient(135deg, var(--color-nude) 0%, var(--color-rose-gold) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
 /* ==================== SEÇÃO AVALIAÇÕES ==================== */
@@ -633,6 +576,17 @@ a {
     margin: 0;
 }
 
+.google-reviews-cta {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.google-reviews-text {
+    color: var(--color-gray);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
 /* ==================== SEÇÃO CONTATO ==================== */
 .contact {
     padding: 80px 20px;
@@ -671,10 +625,27 @@ address p strong {
     font-weight: 600;
 }
 
-.contact-actions {
+.contact-socials-list {
     display: flex;
+    flex-direction: column;
     gap: 15px;
-    margin-top: 2rem;
+}
+
+.contact-social-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    color: var(--color-gold-text);
+    text-decoration: none;
+}
+
+.contact-social-link i {
+    font-size: 2rem;
+}
+
+.contact-social-link:hover {
+    color: var(--color-dark);
 }
 
 .map-container {
@@ -722,39 +693,6 @@ address p strong {
     margin: 0;
     line-height: 1.6;
     font-size: 0.95rem;
-}
-
-/* Footer Brand Section Styling */
-.footer-brand {
-    padding-right: 0;
-}
-
-.footer-brand h4 {
-    font-size: 1.5rem;
-    color: #B8860B;
-    margin-bottom: 1.5rem;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.brand-subtitle {
-    font-size: 1.1rem;
-    color: var(--color-nude);
-    font-weight: 600;
-    margin-bottom: 0.8rem !important;
-}
-
-.brand-tagline {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.8);
-    font-style: italic;
-    margin-bottom: 1rem !important;
-}
-
-.brand-description {
-    font-size: 0.9rem;
-    color: rgba(184, 134, 11, 0.9);
-    font-weight: 500;
-    margin-top: 0.5rem !important;
 }
 
 .footer-section ul {
@@ -843,10 +781,6 @@ address p strong {
         justify-self: end;
     }
 
-    .logo-text {
-        font-size: 1.2rem;
-    }
-
     .header {
         padding-bottom: 18px;
     }
@@ -855,9 +789,9 @@ address p strong {
         display: block;
         text-align: center;
         font-family: var(--font-body);
-        font-size: 0.6rem;
+        font-size: 0.75rem;
         font-weight: 700;
-        letter-spacing: 1.5px;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--color-dark);
         line-height: 18px;
@@ -890,10 +824,6 @@ address p strong {
         grid-template-columns: 1fr;
     }
 
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .testimonials-carousel {
         grid-template-columns: 1fr;
     }
@@ -912,13 +842,8 @@ address p strong {
         gap: 30px;
     }
 
-    .footer-brand {
-        padding-bottom: 30px;
-    }
-
     .about,
     .services,
-    .portfolio,
     .testimonials,
     .contact {
         padding: 50px 20px;
@@ -963,11 +888,6 @@ address p strong {
         padding: 25px;
     }
 
-    .gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
     .testimonial-card {
         padding: 25px;
         border: 3px solid transparent;
@@ -979,14 +899,6 @@ address p strong {
 
     .stars {
         font-size: 1.1rem;
-    }
-
-    .contact-actions {
-        flex-direction: column;
-    }
-
-    .contact-actions .btn-primary {
-        width: 100%;
     }
 }
 

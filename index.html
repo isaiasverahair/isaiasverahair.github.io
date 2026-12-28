@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="image" href="img/capa.jpg">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
                     <img src="img/Marca_Simplificado_Dourado.png" alt="Isaías & Vera Logo" class="logo-image">
                 </div>
                 
-                <button class="hamburger" id="hamburger">
+                <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navLinks">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -149,8 +150,8 @@
                 </div>
             </div>
 
-            <div class="google-reviews-cta" style="text-align: center; margin-top: 60px;">
-                <p style="color: var(--color-gray); margin-bottom: 20px; font-size: 0.95rem;">
+            <div class="google-reviews-cta">
+                <p class="google-reviews-text">
                     <strong>Quer ver todas as avaliações?</strong><br>Confira nosso perfil no Google Maps
                 </p>
                 <a href="https://share.google/seQgjyDYXuAQ17U6S" target="_blank" rel="noopener noreferrer" class="btn-primary">
@@ -179,17 +180,17 @@
                     </address>
                     
                     <div class="contact-socials">
-                        <div style="display: flex; flex-direction: column; gap: 15px;">
-                            <a href="https://wa.me/5522998259754?text=Olá!%20Acessando%20pelo%20site.%20Gostaria%20de%20informações%20sobre%20o%20agendamento." target="_blank" rel="noopener noreferrer" title="WhatsApp" style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem; color: var(--color-nude); text-decoration: none;">
-                                <i class="fab fa-whatsapp" style="font-size: 2rem;"></i>
+                        <div class="contact-socials-list">
+                            <a href="https://wa.me/5522998259754?text=Olá!%20Acessando%20pelo%20site.%20Gostaria%20de%20informações%20sobre%20o%20agendamento." target="_blank" rel="noopener noreferrer" title="WhatsApp" class="contact-social-link">
+                                <i class="fab fa-whatsapp"></i>
                                 <span>+55 (22) 99825-9754</span>
                             </a>
-                            <a href="https://www.instagram.com/isaias.vera.hair/" target="_blank" rel="noopener noreferrer" title="Instagram" style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem; color: var(--color-nude); text-decoration: none;">
-                                <i class="fab fa-instagram" style="font-size: 2rem;"></i>
+                            <a href="https://www.instagram.com/isaias.vera.hair/" target="_blank" rel="noopener noreferrer" title="Instagram" class="contact-social-link">
+                                <i class="fab fa-instagram"></i>
                                 <span>@isaias.vera.hair</span>
                             </a>
-                            <a href="https://www.facebook.com/isaias.vera.cabeleireiros" target="_blank" rel="noopener noreferrer" title="Facebook" style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem; color: var(--color-nude); text-decoration: none;">
-                                <i class="fab fa-facebook" style="font-size: 2rem;"></i>
+                            <a href="https://www.facebook.com/isaias.vera.cabeleireiros" target="_blank" rel="noopener noreferrer" title="Facebook" class="contact-social-link">
+                                <i class="fab fa-facebook"></i>
                                 <span>isaias.vera.cabeleireiros</span>
                             </a>
                         </div>
@@ -197,7 +198,7 @@
                 </div>
                 
                 <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3739.283!2d-42.5348948!3d-22.2798748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x978a94bd2d515b%3A0x98111dd6099a91fc!2sIsa%C3%ADas%20Cabeleireiro!5e0!3m2!1spt-BR!2sbr!4v1710378000000" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe title="Mapa de localização de Isaías & Vera Cabeleireiros em Nova Friburgo" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3739.283!2d-42.5348948!3d-22.2798748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x978a94bd2d515b%3A0x98111dd6099a91fc!2sIsa%C3%ADas%20Cabeleireiro!5e0!3m2!1spt-BR!2sbr!4v1710378000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </div>
@@ -218,13 +219,13 @@
                     <p>Casados há mais de 30 anos, Isaías e Vera demonstram todos os dias que a parceria verdadeira transcende os vínculos pessoais: ela se reflete no atendimento amoroso, na dedicação aos detalhes e na paixão que colocam em cada trabalho. Cada cliente que entra no salão é recebida não apenas como uma consumidora, mas como parte de uma família que preza pela sua beleza e bem-estar. É esse toque humano, combinado com expertise técnica incomparável, que faz de Isaías e Vera Cabeleireiros um lugar onde você não apenas cuida da sua beleza — você se sente realmente cuidada.</p>
                 </div>
                 <div class="gallery-panel">
-                    <img src="img/foto1.png" alt="Nossa história - Foto 1" class="gallery-panel-img">
-                    <img src="img/foto2.png" alt="Nossa história - Foto 2" class="gallery-panel-img">
-                    <img src="img/foto3.png" alt="Nossa história - Foto 3" class="gallery-panel-img">
-                    <img src="img/foto4.png" alt="Nossa história - Foto 4" class="gallery-panel-img">
-                    <img src="img/foto5.png" alt="Nossa história - Foto 5" class="gallery-panel-img">
-                    <img src="img/foto6.png" alt="Nossa história - Foto 6" class="gallery-panel-img">
-                    <img src="img/foto7.png" alt="Nossa história - Foto 7" class="gallery-panel-img">
+                    <img src="img/foto1.jpg" alt="Ambiente e atendimento do salão Isaías & Vera - Foto 1" class="gallery-panel-img" loading="lazy" decoding="async">
+                    <img src="img/foto2.jpg" alt="Ambiente e atendimento do salão Isaías & Vera - Foto 2" class="gallery-panel-img" loading="lazy" decoding="async">
+                    <img src="img/foto3.jpg" alt="Ambiente e atendimento do salão Isaías & Vera - Foto 3" class="gallery-panel-img" loading="lazy" decoding="async">
+                    <img src="img/foto4.jpg" alt="Ambiente e atendimento do salão Isaías & Vera - Foto 4" class="gallery-panel-img" loading="lazy" decoding="async">
+                    <img src="img/foto5.jpg" alt="Ambiente e atendimento do salão Isaías & Vera - Foto 5" class="gallery-panel-img" loading="lazy" decoding="async">
+                    <img src="img/foto6.jpg" alt="Ambiente e atendimento do salão Isaías & Vera - Foto 6" class="gallery-panel-img" loading="lazy" decoding="async">
+                    <img src="img/foto7.jpg" alt="Ambiente e atendimento do salão Isaías & Vera - Foto 7" class="gallery-panel-img" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>
